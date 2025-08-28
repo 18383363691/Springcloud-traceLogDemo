@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://192.168.48.164:3306/db01?severTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  main:
+    allow-bean-definition-overriding: true
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+  data:
+    redis:
+      host: 192.168.48.164
+      port: 6379
+      password: 123456
+      database: 10
+server:
+  port: 8082
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.example.entity
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        security: DEBUG
+#        web: TRACE
